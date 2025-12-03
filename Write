@@ -1,0 +1,91 @@
++  1 <!DOCTYPE html>
++  2 <html lang="en">
++  3 <head>
++  4     <meta charset="UTF-8">
++  5     <meta name="viewport" content="width=device-width, initial-scale=1.0">
++  6     <title>AI Sleep Posture Monitor</title>
++  7     <link rel="stylesheet" href="styles.css">
++  8     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
++  9     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
++ 10     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
++ 11     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
++ 12 </head>
++ 13 <body>
++ 14     <div class="container">
++ 15         <header>
++ 16             <h1>🛏️ AI-Powered Sleep Posture Monitor</h1>
++ 17             <p class="subtitle">Real-time sleep position detection and monitoring</p>
++ 18         </header>
++ 19 
++ 20         <div class="main-content">
++ 21             <div class="video-section">
++ 22                 <div class="video-container">
++ 23                     <video id="webcam" autoplay playsinline></video>
++ 24                     <canvas id="output-canvas"></canvas>
++ 25                 </div>
++ 26                 <div class="controls">
++ 27                     <button id="start-btn" class="btn btn-primary">Start Monitoring</button>
++ 28                     <button id="stop-btn" class="btn btn-secondary" disabled>Stop Monitoring</button>
++ 29                     <button id="alert-toggle" class="btn btn-warning">Alert: OFF</button>
++ 30                 </div>
++ 31             </div>
++ 32 
++ 33             <div class="info-section">
++ 34                 <div class="status-card">
++ 35                     <h2>Current Status</h2>
++ 36                     <div class="posture-display">
++ 37                         <div class="posture-icon" id="posture-icon">😴</div>
++ 38                         <div class="posture-info">
++ 39                             <div class="posture-label">Posture:</div>
++ 40                             <div class="posture-value" id="current-posture">Not Detected</div>
++ 41                             <div class="confidence-label">Confidence:</div>
++ 42                             <div class="confidence-value" id="confidence">--</div>
++ 43                         </div>
++ 44                     </div>
++ 45                 </div>
++ 46 
++ 47                 <div class="alert-card" id="alert-card">
++ 48                     <h3>⚠️ Posture Alert</h3>
++ 49                     <p id="alert-message">Supine position detected! This may increase risk for sleep apnea patients.</p>
++ 50                 </div>
++ 51 
++ 52                 <div class="info-card">
++ 53                     <h3>About Sleep Postures</h3>
++ 54                     <div class="posture-info-grid">
++ 55                         <div class="posture-item">
++ 56                             <strong>🔵 Supine (Back)</strong>
++ 57                             <p>Lying on back. May worsen sleep apnea.</p>
++ 58                         </div>
++ 59                         <div class="posture-item">
++ 60                             <strong>🟢 Left Side</strong>
++ 61                             <p>Lying on left side. Often recommended.</p>
++ 62                         </div>
++ 63                         <div class="posture-item">
++ 64                             <strong>🟡 Right Side</strong>
++ 65                             <p>Lying on right side. Common position.</p>
++ 66                         </div>
++ 67                         <div class="posture-item">
++ 68                             <strong>🟠 Prone (Stomach)</strong>
++ 69                             <p>Lying face down. Less common.</p>
++ 70                         </div>
++ 71                     </div>
++ 72                 </div>
++ 73 
++ 74                 <div class="history-card">
++ 75                     <h3>Posture History</h3>
++ 76                     <div id="history-log" class="history-log">
++ 77                         <p class="no-data">No data yet. Start monitoring to see history.</p>
++ 78                     </div>
++ 79                 </div>
++ 80             </div>
++ 81         </div>
++ 82 
++ 83         <footer>
++ 84             <p>Powered by MediaPipe Pose | For educational and monitoring purposes only</p>
++ 85             <p class="warning">⚠️ Not a medical device. Consult healthcare professionals for medical advice.</p>
++ 86         </footer>
++ 87     </div>
++ 88 
++ 89     <script src="script.js"></script>
++ 90 </body>
++ 91 </html>
