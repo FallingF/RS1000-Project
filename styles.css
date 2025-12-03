@@ -1,0 +1,299 @@
++   1 * {
++   2     margin: 0;
++   3     padding: 0;
++   4     box-sizing: border-box;
++   5 }
++   6 
++   7 body {
++   8     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
++   9     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++  10     min-height: 100vh;
++  11     padding: 20px;
++  12     color: #333;
++  13 }
++  14 
++  15 .container {
++  16     max-width: 1400px;
++  17     margin: 0 auto;
++  18 }
++  19 
++  20 header {
++  21     text-align: center;
++  22     color: white;
++  23     margin-bottom: 30px;
++  24 }
++  25 
++  26 header h1 {
++  27     font-size: 2.5rem;
++  28     margin-bottom: 10px;
++  29     text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
++  30 }
++  31 
++  32 .subtitle {
++  33     font-size: 1.1rem;
++  34     opacity: 0.9;
++  35 }
++  36 
++  37 .main-content {
++  38     display: grid;
++  39     grid-template-columns: 1fr 400px;
++  40     gap: 20px;
++  41     margin-bottom: 20px;
++  42 }
++  43 
++  44 @media (max-width: 1024px) {
++  45     .main-content {
++  46         grid-template-columns: 1fr;
++  47     }
++  48 }
++  49 
++  50 .video-section {
++  51     background: white;
++  52     border-radius: 15px;
++  53     padding: 20px;
++  54     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
++  55 }
++  56 
++  57 .video-container {
++  58     position: relative;
++  59     width: 100%;
++  60     background: #000;
++  61     border-radius: 10px;
++  62     overflow: hidden;
++  63     margin-bottom: 20px;
++  64 }
++  65 
++  66 #webcam, #output-canvas {
++  67     width: 100%;
++  68     height: auto;
++  69     display: block;
++  70 }
++  71 
++  72 #webcam {
++  73     display: none;
++  74 }
++  75 
++  76 #output-canvas {
++  77     position: absolute;
++  78     top: 0;
++  79     left: 0;
++  80 }
++  81 
++  82 .controls {
++  83     display: flex;
++  84     gap: 10px;
++  85     flex-wrap: wrap;
++  86 }
++  87 
++  88 .btn {
++  89     padding: 12px 24px;
++  90     border: none;
++  91     border-radius: 8px;
++  92     font-size: 1rem;
++  93     font-weight: 600;
++  94     cursor: pointer;
++  95     transition: all 0.3s ease;
++  96     flex: 1;
++  97     min-width: 150px;
++  98 }
++  99 
++ 100 .btn-primary {
++ 101     background: #4CAF50;
++ 102     color: white;
++ 103 }
++ 104 
++ 105 .btn-primary:hover:not(:disabled) {
++ 106     background: #45a049;
++ 107     transform: translateY(-2px);
++ 108     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
++ 109 }
++ 110 
++ 111 .btn-secondary {
++ 112     background: #f44336;
++ 113     color: white;
++ 114 }
++ 115 
++ 116 .btn-secondary:hover:not(:disabled) {
++ 117     background: #da190b;
++ 118     transform: translateY(-2px);
++ 119     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
++ 120 }
++ 121 
++ 122 .btn-warning {
++ 123     background: #ff9800;
++ 124     color: white;
++ 125 }
++ 126 
++ 127 .btn-warning:hover {
++ 128     background: #e68900;
++ 129 }
++ 130 
++ 131 .btn-warning.active {
++ 132     background: #4CAF50;
++ 133 }
++ 134 
++ 135 .btn:disabled {
++ 136     opacity: 0.5;
++ 137     cursor: not-allowed;
++ 138 }
++ 139 
++ 140 .info-section {
++ 141     display: flex;
++ 142     flex-direction: column;
++ 143     gap: 20px;
++ 144 }
++ 145 
++ 146 .status-card, .alert-card, .info-card, .history-card {
++ 147     background: white;
++ 148     border-radius: 15px;
++ 149     padding: 20px;
++ 150     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
++ 151 }
++ 152 
++ 153 .status-card h2, .info-card h3, .history-card h3 {
++ 154     margin-bottom: 15px;
++ 155     color: #667eea;
++ 156 }
++ 157 
++ 158 .posture-display {
++ 159     display: flex;
++ 160     align-items: center;
++ 161     gap: 20px;
++ 162 }
++ 163 
++ 164 .posture-icon {
++ 165     font-size: 4rem;
++ 166     animation: pulse 2s ease-in-out infinite;
++ 167 }
++ 168 
++ 169 @keyframes pulse {
++ 170     0%, 100% { transform: scale(1); }
++ 171     50% { transform: scale(1.05); }
++ 172 }
++ 173 
++ 174 .posture-info {
++ 175     flex: 1;
++ 176 }
++ 177 
++ 178 .posture-label, .confidence-label {
++ 179     font-size: 0.9rem;
++ 180     color: #666;
++ 181     margin-top: 8px;
++ 182 }
++ 183 
++ 184 .posture-value {
++ 185     font-size: 1.5rem;
++ 186     font-weight: bold;
++ 187     color: #333;
++ 188 }
++ 189 
++ 190 .confidence-value {
++ 191     font-size: 1.2rem;
++ 192     font-weight: 600;
++ 193     color: #4CAF50;
++ 194 }
++ 195 
++ 196 .alert-card {
++ 197     background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
++ 198     color: white;
++ 199     display: none;
++ 200     animation: alertPulse 1s ease-in-out infinite;
++ 201 }
++ 202 
++ 203 .alert-card.show {
++ 204     display: block;
++ 205 }
++ 206 
++ 207 @keyframes alertPulse {
++ 208     0%, 100% { box-shadow: 0 10px 30px rgba(255,107,107,0.3); }
++ 209     50% { box-shadow: 0 10px 40px rgba(255,107,107,0.6); }
++ 210 }
++ 211 
++ 212 .alert-card h3 {
++ 213     color: white;
++ 214     margin-bottom: 10px;
++ 215 }
++ 216 
++ 217 .posture-info-grid {
++ 218     display: grid;
++ 219     grid-template-columns: 1fr 1fr;
++ 220     gap: 15px;
++ 221 }
++ 222 
++ 223 .posture-item {
++ 224     padding: 10px;
++ 225     background: #f5f5f5;
++ 226     border-radius: 8px;
++ 227     border-left: 4px solid #667eea;
++ 228 }
++ 229 
++ 230 .posture-item strong {
++ 231     display: block;
++ 232     margin-bottom: 5px;
++ 233     color: #667eea;
++ 234 }
++ 235 
++ 236 .posture-item p {
++ 237     font-size: 0.9rem;
++ 238     color: #666;
++ 239 }
++ 240 
++ 241 .history-log {
++ 242     max-height: 200px;
++ 243     overflow-y: auto;
++ 244     font-size: 0.9rem;
++ 245 }
++ 246 
++ 247 .history-entry {
++ 248     padding: 8px;
++ 249     margin-bottom: 5px;
++ 250     background: #f5f5f5;
++ 251     border-radius: 5px;
++ 252     border-left: 3px solid #667eea;
++ 253 }
++ 254 
++ 255 .history-entry .timestamp {
++ 256     font-weight: 600;
++ 257     color: #667eea;
++ 258 }
++ 259 
++ 260 .no-data {
++ 261     color: #999;
++ 262     text-align: center;
++ 263     padding: 20px;
++ 264 }
++ 265 
++ 266 footer {
++ 267     text-align: center;
++ 268     color: white;
++ 269     margin-top: 30px;
++ 270     padding: 20px;
++ 271 }
++ 272 
++ 273 footer p {
++ 274     margin-bottom: 5px;
++ 275 }
++ 276 
++ 277 .warning {
++ 278     font-size: 0.9rem;
++ 279     opacity: 0.8;
++ 280 }
++ 281 
++ 282 /* Scrollbar styling */
++ 283 .history-log::-webkit-scrollbar {
++ 284     width: 8px;
++ 285 }
++ 286 
++ 287 .history-log::-webkit-scrollbar-track {
++ 288     background: #f1f1f1;
++ 289     border-radius: 10px;
++ 290 }
++ 291 
++ 292 .history-log::-webkit-scrollbar-thumb {
++ 293     background: #667eea;
++ 294     border-radius: 10px;
++ 295 }
++ 296 
++ 297 .history-log::-webkit-scrollbar-thumb:hover {
++ 298     background: #5568d3;
++ 299 }
